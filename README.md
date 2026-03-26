@@ -1,37 +1,53 @@
-# CS_2024_project
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/DESIFpxz)
+# Task manager (2025 CS project)
 
 ## Description
-
-Describe the project in 2-3 sentences (You can use more). 
+Create, view, edit and delete certain entries called "the tasks". The tasks can be associated with some day/s (when they are supposed to be done) and the deadline (up until when they need to be done), but they don't necessarily need to have them. Each task also has a status and the note section. The possible values of the status are:
+1. Not started
+2. In progress
+3. Completed
+In the note section anything can be written. 
+Tasks can be grouped. 
+Tasks can be viewed on the calendar (as long as they have a day or a deadline).
 
 ## Setup
 
-Describe the steps to set up the environment and run the application. This can be a bash script or docker commands.
+To build and run the backend server:
 
-```
-Your commands
+docker compose up -d --build 
 
-```
+This will launch it locally
+
+The server can also be remotely accessed through web-production-8f19b.up.railway.app
 
 ## Requirements
 
-Describe technologies, libraries, languages you are using (this can be updated in the future).
+- Python
+   - flask
+   - requests
+   - psycopg2-binary
+   - SQLAlchemy
+   - Flask-SQLAlchemy
+   - pytest (to run tests)
+- Docker-Compose
+- Git
+- Railway
 
 ## Features
 
-Describe the main features the application performs.
-
-* Feature 1
-* Feature 2
+* Viewing tasks in different ways, including a calendar.
+* Adding, editing and removing tasks
 
 ## Git
-
-Specify which branch will store the latest stable version of the application
+Latest stable version is stored on the main branch
 
 ## Success Criteria
 
-Describe the criteria by which the success of the project can be determined
-(this will be updated in the future)
+* All features are implemented and work correctly
+* The app is convenient to use
 
-* Criteria 1
+## Tests
 
+* tests/test_launch.sh: launches the app (db and the server) and checks if the server responds. 
+The db is also automatically checked, because the server doesn't launch if the db isn't ready.
+To launch, ./test_launch.sh
